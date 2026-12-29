@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-primary: #050505;
+  --color-accent-steel: #243B55;
+  --color-accent-teal: #103C40;
+  --color-accent-primary: #3B82F6;
+  --color-accent-secondary: #22D3EE;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A1A1AA;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-sora), "Sora", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #050505;
+  --steel-glow: #243B55;
+  --teal-glow: #103C40;
+  --glass-bg: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  color: #FFFFFF;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #050505;
+  color: #FFFFFF;
+  font-family: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sora), "Sora", system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: rgba(36, 59, 85, 0.7);
+  color: #FFFFFF;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Exact reference background implementation */
+.luxury-background {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 4% 20%,
+      rgba(36, 59, 85, 0.85) 0%,
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(16, 60, 64, 0.8) 0%,
+      transparent 48%
+    ),
+    #050505;
+}
+
+.luxury-background-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.luxury-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+  background-size: 80px 80px;
+}
+
+/* Exact reference glass-card styling */
+@layer components {
+  .luxury-glass-card,
+  .glass-card,
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    transition: border-color 200ms ease, background-color 200ms ease;
+  }
+
+  .luxury-glass-card:hover,
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .luxury-glass-card,
+  .glass-card,
+  .glass-panel {
+    transition: none;
+  }
+}
