@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
+import { googleReviewsMeta } from "@/data/reviews";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { ReviewsCarousel } from "@/components/sections/ReviewsCarousel";
-import { PlacementSection } from "@/components/sections/PlacementSection";
+import { ReviewsDirectory } from "@/components/sections/ReviewsDirectory";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: "Student Reviews",
-  description: `Verified student feedback and learning experiences from ${siteConfig.name} in Sanpada, Navi Mumbai.`,
+  title: "Google Reviews",
+  description: `Read verified Google review summaries for ${siteConfig.name} in Sanpada, Navi Mumbai — rated ${googleReviewsMeta.overallRating.toFixed(1)}/${googleReviewsMeta.ratingOutOf} based on ${googleReviewsMeta.totalReviews} Google reviews.`,
   alternates: {
     canonical: "/reviews",
   },
   openGraph: {
-    title: `Student Reviews | ${siteConfig.name}`,
-    description: `Read verified feedback from students trained at ${siteConfig.name}.`,
+    title: `Google Reviews | ${siteConfig.name}`,
+    description: `Rated ${googleReviewsMeta.overallRating.toFixed(1)}/${googleReviewsMeta.ratingOutOf} based on ${googleReviewsMeta.totalReviews} Google reviews. Discover real learner experiences at ${siteConfig.name}.`,
     url: `${siteConfig.siteUrl}/reviews`,
   },
 };
@@ -22,13 +22,12 @@ export default function ReviewsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Student Reviews"
-        title="Authentic Feedback from Our Learners"
-        description="We publish only genuine, verified reviews from students who have trained with SureSupport Technology."
+        eyebrow="Google Reviews"
+        title="Real Reviews. Real Learning Experiences."
+        description="Discover what learners say about their training experience, technical skill development and professional guidance at SureSupport Technology."
         breadcrumbLabel="Reviews"
       />
-      <ReviewsCarousel />
-      <PlacementSection />
+      <ReviewsDirectory />
       <FinalCtaSection />
     </>
   );
