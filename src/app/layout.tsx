@@ -41,10 +41,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/hero-it-support.jpg",
-        width: 1376,
-        height: 768,
-        alt: "IT professional working in an enterprise application support environment",
+        url: "/images/about-training.jpg",
+        width: 1200,
+        height: 900,
+        alt: "SureSupport Technology IT training and enterprise application support learning environment",
       },
     ],
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} | IT Training & Placement Services in Navi Mumbai`,
     description: siteConfig.description,
-    images: ["/images/hero-it-support.jpg"],
+    images: ["/images/about-training.jpg"],
   },
   robots: {
     index: true,
