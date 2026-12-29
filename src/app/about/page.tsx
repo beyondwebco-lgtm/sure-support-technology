@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
 import { PlacementSection } from "@/components/sections/PlacementSection";
+import { TeachingMethodSection } from "@/components/sections/TeachingMethodSection";
 import { FounderSection } from "@/components/sections/FounderSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
@@ -33,6 +34,7 @@ export default function AboutPage() {
       <WhyChooseUsSection />
       <FounderSection />
       <PlacementSection />
+      <TeachingMethodSection />
       <FinalCtaSection />
     </>
   );
