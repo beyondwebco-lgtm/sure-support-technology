@@ -119,17 +119,17 @@ export function ReviewsCarousel() {
 
           {/* 3. Centered Arrow + Dots + Arrow Navigation Row (matches reference order) */}
           {count > 1 && (
-            <div className="mt-8 flex items-center justify-center gap-4">
+            <div className="mt-8 flex items-center justify-center gap-2.5 sm:gap-4">
               <button
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous review"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.035] text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.035] text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.08] sm:h-10 sm:w-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
               >
-                <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
+                <ChevronLeft className="h-4 w-4 sm:h-4.5 sm:w-4.5" aria-hidden="true" />
               </button>
 
-              <div className="flex flex-wrap items-center justify-center gap-2">
+              <div className="flex min-w-0 flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                 {reviews.map((review, idx) => (
                   <button
                     key={review.id}
@@ -150,9 +150,9 @@ export function ReviewsCarousel() {
                 type="button"
                 onClick={goNext}
                 aria-label="Next review"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.035] text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.035] text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.08] sm:h-10 sm:w-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
               >
-                <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
+                <ChevronRight className="h-4 w-4 sm:h-4.5 sm:w-4.5" aria-hidden="true" />
               </button>
             </div>
           )}

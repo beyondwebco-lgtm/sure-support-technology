@@ -17,7 +17,7 @@ function ProgramCard({ program, index }: { program: TrainingProgram; index: numb
 
   return (
     <MotionReveal delay={index * 0.06} className="h-full">
-      <article className="glass-card group flex h-full flex-col rounded-[20px] p-7">
+      <article className="glass-card group flex h-full flex-col rounded-[20px] p-5 sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[#3B82F6] transition-colors group-hover:border-white/20 group-hover:text-[#22D3EE]">
             <Icon className="h-5 w-5" aria-hidden="true" />

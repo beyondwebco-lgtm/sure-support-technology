@@ -107,7 +107,7 @@ export function CurriculumAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleModule(mod.number)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-7 focus:outline-none focus-visible:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/30"
+                className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-7 sm:py-5 focus:outline-none focus-visible:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/30"
               >
                 <div className="flex min-w-0 items-center gap-4">
                   <span
@@ -120,7 +120,7 @@ export function CurriculumAccordion({
                     {mod.number}
                   </span>
                   <div className="min-w-0">
-                    <span className="block font-heading text-sm font-semibold text-[#FFFFFF] sm:text-base">
+                    <span className="block break-words font-heading text-sm font-semibold text-[#FFFFFF] sm:text-base">
                       Module {mod.number} — {mod.title}
                     </span>
                     <span className="mt-0.5 block text-[11px] uppercase tracking-wider text-[#A1A1AA]/80">
@@ -150,7 +150,7 @@ export function CurriculumAccordion({
                     transition={{ duration: 0.22, ease: "easeOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t border-white/[0.06] bg-white/[0.015] px-5 py-5 sm:px-7 sm:pl-[4.75rem]">
+                    <div className="border-t border-white/[0.06] bg-white/[0.015] px-4 py-4 sm:px-7 sm:py-5 sm:pl-[4.75rem]">
                       <p className="text-sm leading-relaxed text-[#A1A1AA]">
                         {mod.summary}
                       </p>

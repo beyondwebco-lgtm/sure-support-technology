@@ -12,10 +12,10 @@ export function HeroSection() {
     <section className="relative overflow-hidden bg-transparent">
       <AmbientBackground variant="hero" />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-7xl items-center px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-12">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-center px-4 py-14 sm:min-h-[calc(100svh-4.5rem)] sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Headline, description, CTAs & highlights */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -31,7 +31,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08 }}
-              className="mt-6 font-heading text-4xl font-semibold tracking-tight text-[#FFFFFF] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]"
+              className="mt-6 font-heading text-[2rem] leading-[1.15] font-semibold tracking-tight text-[#FFFFFF] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]"
             >
               Build Your Skills.{" "}
               <span className="bg-gradient-to-r from-[#FFFFFF] via-[#E5E7EB] to-[#9CA3AF] bg-clip-text text-transparent">
@@ -95,7 +95,7 @@ export function HeroSection() {
           </div>
 
           {/* Right: Pure coding-theme glass visual (no person) */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <HeroCodingVisual />
           </div>
         </div>

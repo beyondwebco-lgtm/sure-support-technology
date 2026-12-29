@@ -29,7 +29,7 @@ export function HeroCodingVisual() {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="relative w-full select-none"
+      className="relative w-full min-w-0 select-none"
       aria-label="Coding and enterprise application support workspace preview"
     >
       {/* Primary Glass Code Editor Window */}
@@ -63,7 +63,7 @@ export function HeroCodingVisual() {
         </div>
 
         {/* Syntax-Highlighted Java Code Block */}
-        <div className="overflow-x-auto px-4 py-4 font-mono text-[11.5px] leading-[1.7] text-[#D1D5DB] sm:px-5 sm:py-5 sm:text-[12.5px]">
+        <div className="overflow-x-auto px-3.5 py-3.5 font-mono text-[10.5px] leading-[1.7] text-[#D1D5DB] sm:px-5 sm:py-5 sm:text-[12.5px]">
           {javaLines.map((line) => (
             <div key={line.num} className="flex gap-4 whitespace-pre">
               <span className="w-5 shrink-0 text-right text-[#A1A1AA]/40 select-none">
@@ -88,7 +88,7 @@ export function HeroCodingVisual() {
           </span>
         </div>
 
-        <div className="space-y-1.5 overflow-x-auto px-4 py-3.5 font-mono text-[11px] leading-relaxed sm:text-[12px]">
+        <div className="space-y-1.5 overflow-x-auto px-3.5 py-3 font-mono text-[10.5px] leading-relaxed sm:px-4 sm:py-3.5 sm:text-[12px]">
           <p className="whitespace-nowrap">
             <span className="text-[#22D3EE]">$</span>{" "}
             <span className="text-[#E5E7EB]">tail -n 20 /var/log/app/payment-service.log</span>

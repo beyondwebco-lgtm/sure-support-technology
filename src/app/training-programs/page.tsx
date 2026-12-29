@@ -60,8 +60,8 @@ export default function TrainingProgramsPage() {
                   id={program.slug}
                   className="glass-card scroll-mt-24 overflow-hidden rounded-[20px]"
                 >
-                  <div className="relative z-10 grid gap-8 p-7 sm:p-9 lg:grid-cols-12 lg:items-start">
-                    <div className="lg:col-span-5">
+                  <div className="relative z-10 grid gap-6 p-5 sm:gap-8 sm:p-9 lg:grid-cols-12 lg:items-start">
+                    <div className="min-w-0 lg:col-span-5">
                       <div className="flex items-center gap-3">
                         <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[#3B82F6]">
                           <Icon className="h-5 w-5" aria-hidden="true" />
@@ -103,7 +103,7 @@ export default function TrainingProgramsPage() {
                       </div>
                     </div>
 
-                    <div className="border-t border-white/[0.08] pt-6 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-9">
+                    <div className="min-w-0 border-t border-white/[0.08] pt-6 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-9">
                       <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-[#22D3EE]">
                         Core Focus Areas
                       </h3>

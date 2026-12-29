@@ -20,8 +20,8 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 border-t border-white/[0.08] bg-transparent text-[#A1A1AA]">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           {/* Brand column */}
           <div className="space-y-5">
             <BrandLogo />
@@ -130,7 +130,7 @@ export function Footer() {
                 {siteConfig.contact.phoneDisplay ? (
                   <a
                     href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
-                    className="transition-colors hover:text-[#F8FAFC]"
+                    className="break-all transition-colors hover:text-[#F8FAFC]"
                   >
                     {siteConfig.contact.phoneDisplay}
                   </a>
@@ -152,7 +152,7 @@ export function Footer() {
                 {siteConfig.contact.email ? (
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
-                    className="transition-colors hover:text-[#F8FAFC]"
+                    className="break-all transition-colors hover:text-[#F8FAFC]"
                   >
                     {siteConfig.contact.email}
                   </a>

@@ -41,11 +41,11 @@ export function GoogleRatingSummary({
   buttonLabel = "View All Google Reviews",
 }: GoogleRatingSummaryProps) {
   return (
-    <div className="luxury-glass-card flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:px-8 sm:py-7">
-      <div className="flex items-center gap-5 sm:gap-6">
+    <div className="luxury-glass-card flex flex-col items-start justify-between gap-5 p-5 sm:flex-row sm:items-center sm:gap-6 sm:px-8 sm:py-7">
+      <div className="flex min-w-0 items-center gap-4 sm:gap-6">
         {/* Rating Ring matching SureSupport brand colors */}
         <div
-          className="relative flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-full"
+          className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full sm:h-[74px] sm:w-[74px]"
           aria-hidden="true"
         >
           <svg
@@ -124,7 +124,7 @@ export function GoogleRatingSummary({
         href={googleReviewsMeta.sourceUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.09] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
+        className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.09] sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
       >
         {buttonLabel}
         <ExternalLink className="h-4 w-4 text-[#00E2F5]" aria-hidden="true" />

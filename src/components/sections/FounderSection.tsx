@@ -15,7 +15,7 @@ export function FounderSection() {
           <div className="glass-panel overflow-hidden rounded-[20px]">
             <div className="grid items-center lg:grid-cols-12">
               {/* Portrait / Placeholder */}
-              <div className="relative border-b border-white/[0.07] p-8 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
+              <div className="relative border-b border-white/[0.07] p-6 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
                 <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-[18px] border border-white/[0.09] bg-white/[0.025]">
                   {founder.photoUrl ? (
                     <Image
@@ -45,13 +45,13 @@ export function FounderSection() {
               </div>
 
               {/* Content */}
-              <div className="p-8 sm:p-10 lg:col-span-7 lg:p-12">
+              <div className="min-w-0 p-6 sm:p-10 lg:col-span-7 lg:p-12">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.035] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4D4D8] backdrop-blur-[10px]">
                   <span className="h-1.5 w-1.5 rounded-full bg-white/70" aria-hidden="true" />
                   Meet Our Founder
                 </span>
 
-                <h2 className="mt-5 font-heading text-3xl font-semibold tracking-tight text-[#FFFFFF] sm:text-4xl sm:leading-[1.15]">
+                <h2 className="mt-5 font-heading text-2xl font-semibold tracking-tight text-[#FFFFFF] sm:text-4xl sm:leading-[1.15]">
                   {founder.heading}
                 </h2>
 

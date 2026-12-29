@@ -98,7 +98,7 @@ export function ContactForm({ initialProgram }: ContactFormProps) {
   return (
     <div
       id="enquiry-form"
-      className="glass-panel rounded-[20px] p-6 sm:p-8 scroll-mt-24"
+      className="glass-panel rounded-[20px] p-5 sm:p-8 scroll-mt-24"
     >
       <div className="mb-6">
         <h3 className="font-heading text-xl font-semibold text-[#F8FAFC]">
@@ -283,7 +283,7 @@ export function ContactForm({ initialProgram }: ContactFormProps) {
               )}
             </button>
           </div>
-          <pre className="mt-3 whitespace-pre-wrap rounded-lg border border-[#262626] bg-[#050505] p-3.5 font-sans text-xs leading-relaxed text-[#A1A1AA]">
+          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-words rounded-lg border border-white/[0.07] bg-white/[0.025] p-3.5 font-sans text-xs leading-relaxed text-[#A1A1AA]">
             {preparedMessage}
           </pre>
           {!hasWhatsAppConfigured && (

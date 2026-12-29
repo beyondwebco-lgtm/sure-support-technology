@@ -9,15 +9,15 @@ interface BrandLogoProps {
 export function BrandLogo({ size = "md" }: BrandLogoProps) {
   const heightClass =
     size === "sm"
-      ? "h-8 w-auto"
+      ? "h-7 w-auto sm:h-8"
       : size === "lg"
-        ? "h-11 w-auto sm:h-12"
-        : "h-9 w-auto sm:h-10";
+        ? "h-9 w-auto sm:h-11"
+        : "h-7 w-auto sm:h-9 lg:h-9 xl:h-10";
 
   return (
     <Link
       href="/"
-      className="group inline-flex items-center rounded-lg transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
+      className="group inline-flex shrink-0 items-center rounded-lg transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
       aria-label={`${siteConfig.name} home`}
     >
       <Image

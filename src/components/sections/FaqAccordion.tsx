@@ -39,9 +39,9 @@ export function FaqAccordion() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenId(isOpen ? null : faq.id)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/30"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6 sm:py-5 focus:outline-none focus-visible:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/30"
                   >
-                    <span className="font-heading text-sm font-semibold text-[#FFFFFF] sm:text-base">
+                    <span className="break-words font-heading text-sm font-semibold text-[#FFFFFF] sm:text-base">
                       {faq.question}
                     </span>
                     <ChevronDown
@@ -64,7 +64,7 @@ export function FaqAccordion() {
                         transition={{ duration: 0.22, ease: "easeOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-white/[0.06] bg-white/[0.015] px-6 py-5 text-sm leading-relaxed text-[#A1A1AA]">
+                        <div className="border-t border-white/[0.06] bg-white/[0.015] px-4 py-4 text-sm leading-relaxed text-[#A1A1AA] sm:px-6 sm:py-5">
                           {faq.answer}
                         </div>
                       </motion.div>

@@ -73,11 +73,11 @@ function TechBadge({ tech }: { tech: TechnologyItem }) {
           aria-hidden="true"
         />
       </div>
-      <div className="relative z-10 mt-4">
-        <p className="font-heading text-sm font-semibold text-[#FFFFFF]">
+      <div className="relative z-10 mt-4 min-w-0">
+        <p className="break-words font-heading text-sm font-semibold text-[#FFFFFF]">
           {tech.name}
         </p>
-        <p className="mt-0.5 text-[11px] text-[#A1A1AA]">{tech.category}</p>
+        <p className="mt-0.5 break-words text-[11px] text-[#A1A1AA]">{tech.category}</p>
       </div>
     </div>
   );
@@ -98,7 +98,7 @@ export function TechnologiesGrid() {
         </MotionReveal>
 
         <MotionReveal delay={0.08}>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7">
             {technologies.map((tech) => (
               <TechBadge key={tech.id} tech={tech} />
             ))}

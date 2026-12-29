@@ -41,11 +41,11 @@ export function Navbar() {
           : "border-b border-white/[0.04] bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 lg:px-8">
         <BrandLogo />
 
         {/* Desktop navigation */}
-        <nav aria-label="Main navigation" className="hidden lg:flex lg:items-center lg:gap-1">
+        <nav aria-label="Main navigation" className="hidden lg:flex lg:items-center lg:gap-0.5 xl:gap-1">
           {siteConfig.navLinks.map((item) => {
             const isActive =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -53,7 +53,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3.5 xl:text-sm ${
                   isActive
                     ? "text-[#F8FAFC]"
                     : "text-[#A1A1AA] hover:text-[#F8FAFC]"
@@ -63,7 +63,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-indicator"
-                    className="absolute inset-x-3.5 bottom-0.5 h-px bg-gradient-to-r from-[#3B82F6] to-[#22D3EE]"
+                    className="absolute inset-x-2.5 bottom-0.5 h-px bg-gradient-to-r from-[#0062F1] to-[#00E2F5] xl:inset-x-3.5"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
                   />
                 )}
@@ -73,10 +73,10 @@ export function Navbar() {
         </nav>
 
         {/* Desktop CTA + mobile toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <Link
             href="/contact#enquiry-form"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+            className="hidden sm:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0062F1] px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#0052CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
           >
             Enquire Now
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -85,7 +85,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#262626] bg-[#0D0D0D] text-[#F8FAFC] transition-colors hover:border-[#3B82F6]/60 lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.04] text-[#FFFFFF] transition-colors hover:border-white/25 lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -122,8 +122,8 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between rounded-lg px-3.5 py-3 text-sm font-medium transition-colors ${
                       isActive
-                        ? "border border-[#3B82F6]/40 bg-[#141414] text-[#F8FAFC]"
-                        : "text-[#A1A1AA] hover:bg-[#0D0D0D] hover:text-[#F8FAFC]"
+                        ? "border border-white/[0.12] bg-white/[0.06] text-[#FFFFFF]"
+                        : "text-[#A1A1AA] hover:bg-white/[0.04] hover:text-[#FFFFFF]"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -140,7 +140,7 @@ export function Navbar() {
                 <Link
                   href="/contact#enquiry-form"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0062F1] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0052CC]"
                 >
                   Enquire Now
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

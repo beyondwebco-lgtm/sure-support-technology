@@ -31,10 +31,10 @@ export function ContactSection({
           </MotionReveal>
         )}
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Contact Details + Map */}
-          <MotionReveal className="space-y-6 lg:col-span-5">
-            <div className="glass-panel rounded-[20px] p-6 sm:p-7">
+          <MotionReveal className="min-w-0 space-y-6 lg:col-span-5">
+            <div className="glass-panel rounded-[20px] p-5 sm:p-7">
               <h3 className="font-heading text-lg font-semibold text-[#FFFFFF]">
                 Institute Details
               </h3>
@@ -126,7 +126,7 @@ export function ContactSection({
                 title="SureSupport Technology Location — ShivTriveni Galleria, Sanpada, Navi Mumbai"
                 src={siteConfig.address.mapsEmbedUrl}
                 width="100%"
-                height="290"
+                className="block h-[240px] w-full sm:h-[290px] lg:h-[310px]"
                 style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) contrast(0.95)" }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -136,7 +136,7 @@ export function ContactSection({
           </MotionReveal>
 
           {/* Enquiry Form */}
-          <MotionReveal delay={0.1} className="lg:col-span-7">
+          <MotionReveal delay={0.1} className="min-w-0 lg:col-span-7">
             <ContactForm initialProgram={initialProgram} />
           </MotionReveal>
         </div>
