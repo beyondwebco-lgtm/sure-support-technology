@@ -1,5 +1,5 @@
-import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import { MapPin, Phone, Mail, Clock, ExternalLink, MessageCircle, Users } from "lucide-react";
+import { buildWhatsAppUrl, siteConfig } from "@/data/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
@@ -14,6 +14,10 @@ export function ContactSection({
   initialProgram,
   hideHeading = false,
 }: ContactSectionProps) {
+  const directWhatsAppUrl = buildWhatsAppUrl(
+    `Hello ${siteConfig.name}, I would like to enquire about your IT training programs.`
+  );
+
   return (
     <section
       id="contact"
@@ -68,12 +72,25 @@ export function ContactSection({
                   <div>
                     <p className="font-semibold text-[#F8FAFC]">Phone / WhatsApp</p>
                     {siteConfig.contact.phoneDisplay ? (
-                      <a
-                        href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
-                        className="mt-1 block text-[#A1A1AA] hover:text-[#F8FAFC]"
-                      >
-                        {siteConfig.contact.phoneDisplay}
-                      </a>
+                      <div className="mt-1 space-y-1.5">
+                        <a
+                          href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
+                          className="block break-all text-[#A1A1AA] transition-colors hover:text-[#F8FAFC]"
+                        >
+                          {siteConfig.contact.phoneDisplay}
+                        </a>
+                        {directWhatsAppUrl && (
+                          <a
+                            href={directWhatsAppUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00E2F5] transition-colors hover:text-[#0062F1]"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                            Chat on WhatsApp
+                          </a>
+                        )}
+                      </div>
                     ) : (
                       <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
                         Official contact number to be published. Please use the
@@ -82,6 +99,29 @@ export function ContactSection({
                     )}
                   </div>
                 </li>
+
+                {siteConfig.contact.whatsappGroupUrl && (
+                  <li className="flex items-start gap-3.5">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-[#25D366]">
+                      <Users className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="font-semibold text-[#F8FAFC]">WhatsApp Community</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+                        Join our official WhatsApp group for updates and enquiries.
+                      </p>
+                      <a
+                        href={siteConfig.contact.whatsappGroupUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#25D366]/35 bg-[#25D366]/10 px-3.5 py-2 text-xs font-semibold text-[#25D366] transition-colors hover:border-[#25D366]/60 hover:bg-[#25D366]/20"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        Join WhatsApp Group
+                      </a>
+                    </div>
+                  </li>
+                )}
 
                 <li className="flex items-start gap-3.5">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-[#3B82F6]">

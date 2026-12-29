@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { siteConfig } from "@/data/site";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
 
@@ -21,21 +22,32 @@ export function FinalCtaSection() {
             skills needed for application support and enterprise IT environments.
           </p>
 
-          <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          <div className="mt-9 flex flex-col flex-wrap items-center justify-center gap-3.5 sm:flex-row">
             <Link
               href="/contact#enquiry-form"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#2563EB] sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0062F1] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#0052CC] sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
             >
               Enquire Now
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-[#FFFFFF] backdrop-blur-[10px] transition-colors hover:border-white/22 hover:bg-white/[0.08] sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-[#FFFFFF] backdrop-blur-[10px] transition-colors hover:border-white/22 hover:bg-white/[0.08] sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
             >
               Contact Us
-              <ArrowRight className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-[#00E2F5]" aria-hidden="true" />
             </Link>
+            {siteConfig.contact.whatsappGroupUrl && (
+              <a
+                href={siteConfig.contact.whatsappGroupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#25D366]/35 bg-[#25D366]/10 px-6 py-3.5 text-sm font-semibold text-[#25D366] transition-colors hover:border-[#25D366]/60 hover:bg-[#25D366]/20 sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                Join WhatsApp Group
+              </a>
+            )}
           </div>
         </MotionReveal>
       </div>

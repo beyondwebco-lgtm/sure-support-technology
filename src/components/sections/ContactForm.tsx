@@ -286,7 +286,17 @@ export function ContactForm({ initialProgram }: ContactFormProps) {
           <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-words rounded-lg border border-white/[0.07] bg-white/[0.025] p-3.5 font-sans text-xs leading-relaxed text-[#A1A1AA]">
             {preparedMessage}
           </pre>
-          {!hasWhatsAppConfigured && (
+          {hasWhatsAppConfigured ? (
+            <a
+              href={buildWhatsAppUrl(preparedMessage) ?? "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 text-xs font-semibold text-[#050505] transition-colors hover:bg-[#22c35e]"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              Open in WhatsApp
+            </a>
+          ) : (
             <p className="mt-3 text-xs text-[#A1A1AA]/85">
               Please share this message when contacting SureSupport Technology or
               visit our Sanpada, Navi Mumbai office.

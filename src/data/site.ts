@@ -30,12 +30,10 @@ export interface SiteConfig {
     bio: string[];
   };
   contact: {
-    /**
-     * Digits only with country code (e.g., "9198XXXXXXXX").
-     * Leave null until official business WhatsApp number is confirmed.
-     * When set, the contact form redirects directly to WhatsApp and the floating button activates.
-     */
+    /** Digits only with country code (e.g., "9198XXXXXXXX"). */
     whatsappNumber: string | null;
+    /** Official WhatsApp Group invite URL. Leave null until confirmed. */
+    whatsappGroupUrl: string | null;
     /** Display phone number (e.g., "+91 98XXX XXXXX"). Leave null until confirmed. */
     phoneDisplay: string | null;
     /** Official email address. Leave null until confirmed. */
@@ -87,8 +85,9 @@ export const siteConfig: SiteConfig = {
     ],
   },
   contact: {
-    whatsappNumber: null,
-    phoneDisplay: null,
+    whatsappNumber: "917678020119",
+    whatsappGroupUrl: "https://chat.whatsapp.com/Bxo4gvVjOLC04dzPv02IJY?mode=gi_t",
+    phoneDisplay: "+91 76780 20119",
     email: null,
     officeHours: null,
   },

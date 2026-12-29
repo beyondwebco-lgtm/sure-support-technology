@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Mail, Phone, ExternalLink, Clock } from "lucide-react";
+import { MapPin, Mail, Phone, ExternalLink, Clock, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { trainingPrograms } from "@/data/programs";
 import { BrandLogo } from "./BrandLogo";
@@ -32,27 +32,37 @@ export function Footer() {
               <span className="h-1.5 w-1.5 rounded-full bg-white/70" aria-hidden="true" />
               {siteConfig.experience}
             </div>
-            {/* Social links */}
+            {/* Social links & WhatsApp Group */}
             <div className="pt-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#F8FAFC]">
                 Connect
               </p>
-              {activeSocials.length > 0 ? (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {activeSocials.map((social) => (
-                    <a
-                      key={social.key}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#262626] bg-[#0D0D0D] px-3 py-1.5 text-xs text-[#A1A1AA] transition-colors hover:border-[#3B82F6]/60 hover:text-[#F8FAFC]"
-                    >
-                      {social.key}
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              ) : (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {siteConfig.contact.whatsappGroupUrl && (
+                  <a
+                    href={siteConfig.contact.whatsappGroupUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#25D366]/35 bg-[#25D366]/10 px-3 py-1.5 text-xs font-medium text-[#25D366] transition-colors hover:border-[#25D366]/60 hover:bg-[#25D366]/20"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    WhatsApp Group
+                  </a>
+                )}
+                {activeSocials.map((social) => (
+                  <a
+                    key={social.key}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-white/[0.035] px-3 py-1.5 text-xs text-[#A1A1AA] transition-colors hover:border-white/20 hover:text-[#F8FAFC]"
+                  >
+                    {social.key}
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+              {activeSocials.length === 0 && !siteConfig.contact.whatsappGroupUrl && (
                 <p className="mt-2 text-xs text-[#A1A1AA]/75">
                   Official social channels will be linked here soon.
                 </p>

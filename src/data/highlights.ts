@@ -27,7 +27,7 @@ export const whyChooseUsCards: HighlightCard[] = [
     id: "experience",
     title: "10+ Years of Experience",
     description:
-      "Structured IT training backed by over a decade of experience preparing learners for technical support environments.",
+      "Structured IT training backed by over a decade of experience preparing learners for application support environments.",
     iconName: "award",
   },
   {
@@ -41,7 +41,7 @@ export const whyChooseUsCards: HighlightCard[] = [
     id: "practical-learning",
     title: "Practical Technical Learning",
     description:
-      "Hands-on focus on troubleshooting, log reading, Linux commands and SQL queries rather than abstract theory alone.",
+      "Hands-on focus on troubleshooting, log reading, Linux commands, SQL queries and REST APIs rather than abstract theory alone.",
     iconName: "wrench",
   },
   {

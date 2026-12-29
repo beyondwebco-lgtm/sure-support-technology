@@ -2,6 +2,9 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
+  extraParagraphs?: string[];
+  bullets?: { label: string; value: string }[];
+  note?: string;
 }
 
 export const faqs: FaqItem[] = [
@@ -21,7 +24,13 @@ export const faqs: FaqItem[] = [
     id: "prior-knowledge",
     question: "Is prior technical knowledge required?",
     answer:
-      "Different programs and modules build from foundational concepts into enterprise workflows. Because suitability depends on the specific program you choose, please reach out to SureSupport Technology so our team can guide you based on your current background.",
+      "No, prior technical knowledge is not required. This course is designed to teach everything from scratch, starting with the basics. Students from any educational background, including BA, BCom, BSc, MSc, BCA, and other streams, are welcome to join. You will learn all the required technical concepts step by step throughout the course.",
+  },
+  {
+    id: "career-gap",
+    question: "Can I join if I have a career gap?",
+    answer:
+      "Yes. The course is for freshers, people with a gap, and those already in the field who want to upskill.",
   },
   {
     id: "monitoring-ticketing-tools",
@@ -39,13 +48,30 @@ export const faqs: FaqItem[] = [
     id: "placement-assistance",
     question: "Do you provide placement assistance?",
     answer:
-      "Yes, SureSupport Technology provides placement assistance aimed at helping students prepare for enterprise IT opportunities through technical training, role readiness, troubleshooting skills, communication development and career guidance. We do not make placement guarantees or claim specific hiring outcomes.",
+      "Candidates who successfully complete the training and clear the mock interview are eligible for placement support.",
+    extraParagraphs: [
+      "If you already have the required technical knowledge and are looking for direct placement opportunities, you are also welcome to apply. Simply complete the enquiry form and attend one free mock interview with our trainer. If your performance meets our expectations, we can proceed with your profile for direct placement opportunities.",
+    ],
+    note: "Please note: Separate commercial placement charges apply. Kindly ask us for the applicable charges and review the written terms and conditions before making any payment.",
   },
   {
     id: "fees-timings-duration",
     question: "How can I enquire about fees, batch timings and course duration?",
     answer:
       "Course fees, upcoming batch timings and exact program durations are not published online. Please submit an enquiry through our Contact page or visit our Sanpada, Navi Mumbai office to receive current details directly from our team.",
+  },
+  {
+    id: "salary-expectations",
+    question:
+      "What salary can a fresher, 2+ years, or 4+ years of experience candidate expect?",
+    answer:
+      "Salary depends on the candidate's skills, interview performance, experience, and the hiring company. Approximate salary ranges are:",
+    bullets: [
+      { label: "Fresher / 1 Year Experience", value: "₹1.8–3 LPA" },
+      { label: "2+ Years Experience", value: "₹5–10 LPA" },
+      { label: "4+ Years Experience", value: "₹10–15 LPA" },
+    ],
+    note: "These are indicative salary ranges, not guaranteed packages. Actual offers may vary depending on the company and candidate's skill set.",
   },
   {
     id: "location",

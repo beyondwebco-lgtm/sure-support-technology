@@ -65,7 +65,30 @@ export function FaqAccordion() {
                         className="overflow-hidden"
                       >
                         <div className="border-t border-white/[0.06] bg-white/[0.015] px-4 py-4 text-sm leading-relaxed text-[#A1A1AA] sm:px-6 sm:py-5">
-                          {faq.answer}
+                          <p>{faq.answer}</p>
+                          {faq.extraParagraphs &&
+                            faq.extraParagraphs.map((paragraph) => (
+                              <p key={paragraph} className="mt-3">
+                                {paragraph}
+                              </p>
+                            ))}
+                          {faq.bullets && faq.bullets.length > 0 && (
+                            <ul className="mt-3 space-y-1.5 pl-4 list-disc marker:text-[#00E2F5]">
+                              {faq.bullets.map((bullet) => (
+                                <li key={bullet.label}>
+                                  <strong className="font-semibold text-[#FFFFFF]">
+                                    {bullet.label}:
+                                  </strong>{" "}
+                                  {bullet.value}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {faq.note && (
+                            <p className="mt-3 text-xs leading-relaxed text-[#A1A1AA]/85">
+                              {faq.note}
+                            </p>
+                          )}
                         </div>
                       </motion.div>
                     )}
