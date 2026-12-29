@@ -121,7 +121,7 @@ export function CurriculumAccordion({
                   </span>
                   <div className="min-w-0">
                     <span className="block break-words font-heading text-sm font-semibold text-[#FFFFFF] sm:text-base">
-                      Module {mod.number} — {mod.title}
+                      Module {mod.number} {mod.title}
                     </span>
                     <span className="mt-0.5 block text-[11px] uppercase tracking-wider text-[#A1A1AA]/80">
                       {mod.category}
