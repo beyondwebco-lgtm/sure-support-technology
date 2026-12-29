@@ -56,50 +56,27 @@ export function ReviewsCarousel() {
     else goPrev();
   };
 
-  const currentReview = reviews[activeIndex];
-
   return (
     <section
       id="reviews"
       className="relative overflow-hidden bg-transparent py-20 sm:py-24 lg:py-28"
     >
-      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <MotionReveal>
           <SectionHeading
             eyebrow="Google Reviews"
             title="Real Reviews. Real Learning Experiences."
             description="Discover what learners say about their training experience, technical skill development and professional guidance at SureSupport Technology."
           />
+        </MotionReveal>
 
-          {count > 1 && (
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={goPrev}
-                aria-label="Previous review"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#FFFFFF] transition-colors hover:border-white/20 hover:bg-white/[0.07] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
-              >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={goNext}
-                aria-label="Next review"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.035] text-[#FFFFFF] transition-colors hover:border-white/20 hover:bg-white/[0.07] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
-              >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Google Rating Summary Container */}
+        {/* 1. Full-width Rating Summary Banner */}
         <MotionReveal delay={0.05} className="mt-10">
           <GoogleRatingSummary buttonLabel="View All Google Reviews" />
         </MotionReveal>
 
-        {/* Single-Column Auto-Scrolling Review Carousel */}
-        <MotionReveal delay={0.1} className="mt-8">
+        {/* 2. Three-Card Responsive Auto-Scrolling Row (1 mobile / 2 tablet / 3 desktop) */}
+        <MotionReveal delay={0.1} className="mt-6">
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
@@ -113,40 +90,75 @@ export function ReviewsCarousel() {
             aria-label="Featured Google review summaries"
           >
             <AnimatePresence mode="wait" initial={false}>
-              {currentReview && (
-                <motion.div
-                  key={currentReview.id}
-                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 32 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -32 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid grid-cols-1"
-                >
-                  <ReviewSummaryCard review={currentReview} />
-                </motion.div>
-              )}
+              <motion.div
+                key={activeIndex}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -24 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+              >
+                {Array.from({ length: Math.min(3, count) }).map((_, offset) => {
+                  const idx = (activeIndex + offset) % count;
+                  const item = reviews[idx];
+                  const visibilityClass =
+                    offset === 1
+                      ? "hidden md:block"
+                      : offset === 2
+                        ? "hidden lg:block"
+                        : "block";
+                  return (
+                    <div key={`${item.id}-${offset}`} className={`${visibilityClass} h-full`}>
+                      <ReviewSummaryCard review={item} />
+                    </div>
+                  );
+                })}
+              </motion.div>
             </AnimatePresence>
           </div>
 
-          <div className="mt-8 flex flex-col items-center justify-between gap-5 sm:flex-row">
-            {/* Pagination dots */}
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {reviews.map((review, idx) => (
-                <button
-                  key={review.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Show review summary ${idx + 1}: ${review.reviewerName}`}
-                  aria-current={idx === activeIndex ? "true" : undefined}
-                  className={`h-2 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5] ${
-                    idx === activeIndex
-                      ? "w-7 bg-white/80"
-                      : "w-2 bg-white/15 hover:bg-white/35"
-                  }`}
-                />
-              ))}
-            </div>
+          {/* 3. Centered Arrow + Dots + Arrow Navigation Row (matches reference order) */}
+          {count > 1 && (
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous review"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.035] text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
+              >
+                <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
+              </button>
 
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {reviews.map((review, idx) => (
+                  <button
+                    key={review.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Show review summary ${idx + 1}: ${review.reviewerName}`}
+                    aria-current={idx === activeIndex ? "true" : undefined}
+                    className={`h-2 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5] ${
+                      idx === activeIndex
+                        ? "w-7 bg-[#0062F1]"
+                        : "w-2 bg-white/20 hover:bg-white/40"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next review"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.035] text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
+              >
+                <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          {/* View All Reviews CTA & Summary Note */}
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 text-center">
             <Link
               href="/reviews"
               className="inline-flex items-center gap-2 rounded-lg bg-[#0062F1] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0052CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
@@ -154,12 +166,11 @@ export function ReviewsCarousel() {
               View All Reviews
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            <p className="text-xs leading-relaxed text-[#A1A1AA]/75">
+              Cards display paraphrased summaries of genuine Google reviews for
+              SureSupport Technology rather than verbatim quotes.
+            </p>
           </div>
-
-          <p className="mt-5 text-xs leading-relaxed text-[#A1A1AA]/75">
-            Cards display paraphrased summaries of genuine Google reviews for
-            SureSupport Technology rather than verbatim quotes.
-          </p>
         </MotionReveal>
       </div>
     </section>

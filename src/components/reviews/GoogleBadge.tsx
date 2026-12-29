@@ -1,4 +1,4 @@
-import { Star, ExternalLink } from "lucide-react";
+import { Star, ExternalLink, Quote } from "lucide-react";
 import {
   getReviewerInitials,
   googleReviewsMeta,
@@ -41,36 +41,79 @@ export function GoogleRatingSummary({
   buttonLabel = "View All Google Reviews",
 }: GoogleRatingSummaryProps) {
   return (
-    <div className="luxury-glass-card flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:px-7 sm:py-6">
-      <div className="flex flex-wrap items-center gap-5">
-        <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04]">
-          <GoogleLogo className="h-6 w-6" />
+    <div className="luxury-glass-card flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:px-8 sm:py-7">
+      <div className="flex items-center gap-5 sm:gap-6">
+        {/* Rating Ring matching SureSupport brand colors */}
+        <div
+          className="relative flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-full"
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 80 80"
+            className="absolute inset-0 h-full w-full -rotate-90"
+          >
+            <defs>
+              <linearGradient
+                id="ss-rating-ring"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#0062F1" />
+                <stop offset="100%" stopColor="#00E2F5" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="40"
+              cy="40"
+              r="34"
+              fill="none"
+              stroke="rgba(255,255,255,0.08)"
+              strokeWidth="5"
+            />
+            <circle
+              cx="40"
+              cy="40"
+              r="34"
+              fill="none"
+              stroke="url(#ss-rating-ring)"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="font-heading text-lg font-semibold tracking-tight text-[#FFFFFF]">
+            {googleReviewsMeta.overallRating.toFixed(1)}
+            <span className="text-[11px] font-medium text-[#A1A1AA]">/5</span>
+          </span>
         </div>
 
+        {/* Stars + Heading + Subtitle */}
         <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-heading text-2xl font-semibold tracking-tight text-[#FFFFFF] sm:text-[1.75rem]">
-              {googleReviewsMeta.overallRating.toFixed(1)}/{googleReviewsMeta.ratingOutOf}
-            </span>
-            <div
-              className="flex items-center gap-1"
-              aria-label={`${googleReviewsMeta.overallRating.toFixed(1)} out of ${googleReviewsMeta.ratingOutOf} stars`}
-            >
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star
-                  key={index}
-                  className="h-4 w-4 fill-[#FACC15] text-[#FACC15]"
-                  aria-hidden="true"
-                />
-              ))}
-            </div>
+          <div
+            className="flex items-center gap-1"
+            aria-label={`${googleReviewsMeta.overallRating.toFixed(1)} out of ${googleReviewsMeta.ratingOutOf} stars`}
+          >
+            {Array.from({ length: 5 }).map((_, index) => (
+              <Star
+                key={index}
+                className="h-4.5 w-4.5 fill-[#FACC15] text-[#FACC15]"
+                aria-hidden="true"
+              />
+            ))}
           </div>
-          <p className="mt-1 text-sm text-[#A1A1AA]">
+          <div className="mt-2 flex items-center gap-2">
+            <GoogleLogo className="h-4.5 w-4.5 shrink-0" />
+            <p className="font-heading text-lg font-semibold tracking-tight text-[#FFFFFF] sm:text-xl">
+              Google Rating
+            </p>
+          </div>
+          <p className="mt-1 text-xs text-[#A1A1AA] sm:text-sm">
             Based on{" "}
             <span className="font-semibold text-[#FFFFFF]">
               {googleReviewsMeta.totalReviews} Google reviews
             </span>{" "}
-            <span className="text-[#A1A1AA]/70">
+            <span className="text-[#A1A1AA]/75">
               · Checked {googleReviewsMeta.dataCheckedDate}
             </span>
           </p>
@@ -81,10 +124,10 @@ export function GoogleRatingSummary({
         href={googleReviewsMeta.sourceUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.09] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
+        className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-white/25 hover:bg-white/[0.09] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
       >
         {buttonLabel}
-        <ExternalLink className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+        <ExternalLink className="h-4 w-4 text-[#00E2F5]" aria-hidden="true" />
       </a>
     </div>
   );
@@ -97,9 +140,15 @@ export function ReviewSummaryCard({ review }: { review: GoogleReviewEntry }) {
     <article className="luxury-glass-card flex h-full flex-col justify-between p-6 sm:p-7">
       <div>
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.035] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D4D4D8]">
-            Review Summary
-          </span>
+          <div className="flex items-center gap-2">
+            <Quote
+              className="h-4 w-4 text-white/35"
+              aria-hidden="true"
+            />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]">
+              Review Summary
+            </span>
+          </div>
 
           {review.rating !== null ? (
             <div
@@ -123,7 +172,7 @@ export function ReviewSummaryCard({ review }: { review: GoogleReviewEntry }) {
           )}
         </div>
 
-        <p className="mt-5 text-sm leading-relaxed text-[#F8FAFC]/90 sm:text-[15px]">
+        <p className="mt-4 text-sm leading-relaxed text-[#F8FAFC]/90">
           {review.summary}
         </p>
 
@@ -134,22 +183,20 @@ export function ReviewSummaryCard({ review }: { review: GoogleReviewEntry }) {
         )}
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
-        <div className="flex min-w-0 items-center gap-3">
-          <div
-            aria-hidden="true"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] font-heading text-xs font-semibold text-[#FFFFFF]"
-          >
-            {initials}
-          </div>
-          <div className="min-w-0">
-            <p className="truncate font-heading text-sm font-semibold text-[#FFFFFF]">
-              {review.reviewerName}
-            </p>
-            <p className="text-[11px] text-[#A1A1AA]">
-              Google Review · {review.source}
-            </p>
-          </div>
+      <div className="mt-6 flex items-center gap-3 pt-4">
+        <div
+          aria-hidden="true"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.06] font-heading text-xs font-semibold text-[#FFFFFF]"
+        >
+          {initials}
+        </div>
+        <div className="min-w-0">
+          <p className="truncate font-heading text-sm font-semibold text-[#FFFFFF]">
+            {review.reviewerName}
+          </p>
+          <p className="text-xs text-[#A1A1AA]">
+            Google Review · {review.source}
+          </p>
         </div>
       </div>
     </article>
