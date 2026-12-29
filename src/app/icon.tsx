@@ -17,7 +17,7 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           background: "#050505",
-          border: "2px solid #3B82F6",
+          border: "2px solid #0062F1",
           borderRadius: "8px",
           color: "#F8FAFC",
           fontSize: "16px",
