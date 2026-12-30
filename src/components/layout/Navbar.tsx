@@ -5,16 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, MessageCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { buildWhatsAppUrl, siteConfig } from "@/data/site";
+import { siteConfig } from "@/data/site";
 import { BrandLogo } from "./BrandLogo";
 
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const whatsappUrl = buildWhatsAppUrl(
-    `Hello ${siteConfig.name}, I would like to enquire about your IT training programs.`
-  );
+  const whatsappGroupUrl = siteConfig.contact.whatsappGroupUrl;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -77,12 +75,12 @@ export function Navbar() {
 
         {/* Desktop CTAs + mobile toggle */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-          {whatsappUrl && (
+          {whatsappGroupUrl && (
             <a
-              href={whatsappUrl}
+              href={whatsappGroupUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
+              aria-label="Join WhatsApp Group"
               className="hidden sm:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#25D366]/40 bg-[#25D366]/12 px-3 py-2 text-[13px] font-semibold text-[#25D366] transition-all hover:border-[#25D366]/70 hover:bg-[#25D366]/20 xl:px-3.5 xl:py-2.5 xl:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -152,16 +150,16 @@ export function Navbar() {
                 );
               })}
               <div className="space-y-2.5 pt-3">
-                {whatsappUrl && (
+                {whatsappGroupUrl && (
                   <a
-                    href={whatsappUrl}
+                    href={whatsappGroupUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMobileOpen(false)}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#25D366]/40 bg-[#25D366]/12 px-4 py-3 text-sm font-semibold text-[#25D366] transition-colors hover:border-[#25D366]/70 hover:bg-[#25D366]/20"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    WhatsApp
+                    WhatsApp Group
                   </a>
                 )}
                 <Link

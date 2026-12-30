@@ -4,6 +4,7 @@ import { siteConfig } from "@/data/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
+    { path: "/linux", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/about", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/training-programs", priority: 0.95, changeFrequency: "weekly" as const },
     { path: "/curriculum", priority: 0.9, changeFrequency: "weekly" as const },
