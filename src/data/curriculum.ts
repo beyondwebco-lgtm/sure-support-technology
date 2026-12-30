@@ -119,6 +119,8 @@ export const curriculumModules: CurriculumModule[] = [
       "Viewing log files using Head and Tail",
       "File permissions and ownership",
       "System information and resource usage",
+      "Shell Scripting",
+      "Cron Jobs Scheduling",
     ],
   },
   {

@@ -12,7 +12,7 @@ export function BrandLogo({ size = "md" }: BrandLogoProps) {
       ? "h-7 w-auto sm:h-8"
       : size === "lg"
         ? "h-9 w-auto sm:h-11"
-        : "h-7 w-auto sm:h-9 lg:h-9 xl:h-10";
+        : "h-7 w-auto sm:h-8 lg:h-7 xl:h-9";
 
   return (
     <Link

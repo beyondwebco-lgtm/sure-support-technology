@@ -73,7 +73,7 @@ export const trainingPrograms: TrainingProgram[] = [
     ],
     idealFor:
       "Students and working professionals aiming to gain confident command-line fluency for server and application support.",
-    curriculumHref: "/linux",
+    curriculumHref: "/curriculum?module=12#module-12",
     relatedModuleNumbers: ["09", "10", "12"],
   },
   {

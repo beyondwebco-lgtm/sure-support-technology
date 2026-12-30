@@ -82,7 +82,7 @@ export const siteConfig: SiteConfig = {
   },
   navLinks: [
     { label: "Home", href: "/" },
-    { label: "Linux", href: "/linux" },
+    { label: "Teaching & Interviews", href: "/teaching-interviews" },
     { label: "About Us", href: "/about" },
     { label: "Training Programs", href: "/training-programs" },
     { label: "Curriculum", href: "/curriculum" },

@@ -50,26 +50,38 @@ const statusBars = [
   { label: "Opened", width: "86%" },
 ];
 
-export function TeachingMethodSection() {
+export function TeachingMethodSection({
+  hideHeading = false,
+}: {
+  hideHeading?: boolean;
+} = {}) {
   const data = teachingMethodData;
 
   return (
     <section
       id="method"
-      className="relative overflow-hidden bg-transparent py-20 sm:py-24 lg:py-28 scroll-mt-20"
+      className="relative overflow-hidden bg-transparent py-16 sm:py-22 lg:py-24 scroll-mt-20"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
         {/* 1. Heading & Intro */}
-        <MotionReveal>
-          <SectionHeading
-            eyebrow={data.eyebrow}
-            title={data.heading}
-            description={data.intro}
-          />
-          <p className="mt-4 font-heading text-lg font-semibold text-[#00E2F5] sm:text-xl">
-            {data.subheading}
-          </p>
-        </MotionReveal>
+        {!hideHeading ? (
+          <MotionReveal>
+            <SectionHeading
+              eyebrow={data.eyebrow}
+              title={data.heading}
+              description={data.intro}
+            />
+            <p className="mt-4 font-heading text-lg font-semibold text-[#00E2F5] sm:text-xl">
+              {data.subheading}
+            </p>
+          </MotionReveal>
+        ) : (
+          <MotionReveal>
+            <p className="font-heading text-xl font-semibold text-[#00E2F5] sm:text-2xl">
+              {data.subheading}
+            </p>
+          </MotionReveal>
+        )}
 
         {/* 2. Daily Structure (3 stacked cards) + 3 Outcome Pillars */}
         <div className="space-y-8">
