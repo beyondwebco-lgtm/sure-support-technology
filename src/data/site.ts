@@ -71,7 +71,7 @@ export const siteConfig: SiteConfig = {
     whatsappNumber: "917678020119",
     whatsappGroupUrl: "https://chat.whatsapp.com/Bxo4gvVjOLC04dzPv02IJY?mode=gi_t",
     phoneDisplay: "+91 76780 20119",
-    email: null,
+    email: "technologypvtltds@gmail.com",
     officeHours: null,
   },
   socialLinks: {
