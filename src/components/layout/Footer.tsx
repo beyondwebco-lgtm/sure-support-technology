@@ -202,7 +202,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.07] pt-8 text-xs text-[#A1A1AA] sm:flex-row sm:items-center">
           <p>
-            &copy; {currentYear} {siteConfig.name}. All rights reserved. Powered by Beyondwebco
+            &copy; {currentYear} {siteConfig.name}. All rights reserved. Powered by Beyondwebco.com
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy-policy" className="transition-colors hover:text-[#F8FAFC]">
