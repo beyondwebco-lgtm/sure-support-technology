@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  ChevronRight,
   Terminal,
   FileCode2,
 } from "lucide-react";
 import { curriculumModules } from "@/data/curriculum";
 import { trainingPrograms } from "@/data/programs";
 import { siteConfig } from "@/data/site";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
@@ -72,18 +73,99 @@ export const metadata: Metadata = {
     title: `${linuxModule.title} | ${siteConfig.name}`,
     description: linuxModule.summary,
     url: `${siteConfig.siteUrl}/linux`,
+    images: [
+      {
+        url: "/images/linux-hero.jpg",
+        width: 1344,
+        height: 756,
+        alt: "Dark Linux terminal workspace displaying shell scripts, system resource monitoring, file permissions, and server logs",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${linuxModule.title} | ${siteConfig.name}`,
+    description: linuxModule.summary,
+    images: ["/images/linux-hero.jpg"],
   },
 };
 
 export default function LinuxPage() {
   return (
     <>
-      <PageHeader
-        eyebrow={linuxModule.category}
-        title={linuxModule.title}
-        description={linuxModule.summary}
-        breadcrumbLabel={linuxModule.title}
-      />
+      {/* Linux Hero Section with Coding Terminal Image */}
+      <section className="relative overflow-hidden bg-transparent py-14 sm:py-20 lg:py-24">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left: Breadcrumb, Heading, Summary & CTAs */}
+            <div className="min-w-0 lg:col-span-6">
+              <nav
+                aria-label="Breadcrumb"
+                className="mb-6 flex items-center gap-1.5 text-xs text-[#A1A1AA]"
+              >
+                <Link href="/" className="transition-colors hover:text-[#FFFFFF]">
+                  Home
+                </Link>
+                <ChevronRight
+                  className="h-3.5 w-3.5 text-white/25"
+                  aria-hidden="true"
+                />
+                <span className="text-[#E5E7EB]">{linuxModule.title}</span>
+              </nav>
+
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.035] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4D4D8] backdrop-blur-[10px]">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[#00E2F5]"
+                  aria-hidden="true"
+                />
+                {linuxModule.category}
+              </span>
+
+              <h1 className="mt-5 font-heading text-[2rem] leading-[1.15] font-semibold tracking-tight text-[#FFFFFF] sm:text-5xl lg:text-[3.2rem] lg:leading-[1.1]">
+                {linuxModule.title}
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+                {linuxModule.summary}
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+                <Link
+                  href={`/contact?program=${encodeURIComponent(linuxProgram.title)}#enquiry-form`}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0062F1] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#0052CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
+                >
+                  Enquire Now
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/curriculum"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-[#FFFFFF] backdrop-blur-[10px] transition-colors hover:border-white/22 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
+                >
+                  View Full Curriculum
+                  <ArrowRight className="h-4 w-4 text-[#00E2F5]" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: Dark Linux Terminal Workspace Image */}
+            <MotionReveal delay={0.08} className="min-w-0 lg:col-span-6">
+              <div className="luxury-glass-card overflow-hidden p-2 sm:p-2.5">
+                <div className="relative overflow-hidden rounded-[12px] border border-white/[0.06]">
+                  <Image
+                    src="/images/linux-hero.jpg"
+                    alt="Dark Linux terminal workspace displaying shell scripts, system resource monitoring, file permissions, and server logs"
+                    width={1344}
+                    height={756}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="block h-auto w-full object-cover"
+                  />
+                </div>
+              </div>
+            </MotionReveal>
+          </div>
+        </div>
+      </section>
 
       <section className="relative overflow-hidden bg-transparent py-16 sm:py-20 lg:py-24">
         <div className="relative z-10 mx-auto max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">
