@@ -52,7 +52,6 @@ export const teachingMethodData = {
   focusItems: [
     "Understanding a concept and also explaining it",
     "Preparing from an interview point of view throughout the course",
-    "What interviewers ask, from a trainer who has conducted 70–80 interviews",
     "Resume writing, LinkedIn headline and presentation style, covered in live sessions",
   ],
   bankingHeading: "Why the banking domain?",

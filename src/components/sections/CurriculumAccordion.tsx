@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown, CheckCircle2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { curriculumModules, type CurriculumModule } from "@/data/curriculum";
@@ -28,6 +28,14 @@ export function CurriculumAccordion({
   const [openNumbers, setOpenNumbers] = useState<string[]>(
     defaultOpenNumber ? [defaultOpenNumber] : []
   );
+
+  useEffect(() => {
+    if (!defaultOpenNumber) return;
+    setSelectedCategory("All");
+    setOpenNumbers((prev) =>
+      prev.includes(defaultOpenNumber) ? prev : [defaultOpenNumber]
+    );
+  }, [defaultOpenNumber]);
 
   const visibleModules =
     selectedCategory === "All"
@@ -100,7 +108,11 @@ export function CurriculumAccordion({
           const triggerId = `curriculum-trigger-${mod.number}`;
 
           return (
-            <div key={mod.number} className="transition-colors hover:bg-white/[0.025]">
+            <div
+              key={mod.number}
+              id={`module-${mod.number}`}
+              className="scroll-mt-24 transition-colors hover:bg-white/[0.025]"
+            >
               <button
                 id={triggerId}
                 type="button"

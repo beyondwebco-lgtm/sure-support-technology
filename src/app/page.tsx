@@ -8,7 +8,6 @@ import { TechnologiesGrid } from "@/components/sections/TechnologiesGrid";
 import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
 import { PlacementSection } from "@/components/sections/PlacementSection";
 import { TeachingMethodSection } from "@/components/sections/TeachingMethodSection";
-import { FounderSection } from "@/components/sections/FounderSection";
 import { ReviewsCarousel } from "@/components/sections/ReviewsCarousel";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
@@ -34,7 +33,6 @@ export default function HomePage() {
       <WhyChooseUsSection />
       <PlacementSection />
       <TeachingMethodSection />
-      <FounderSection />
       <ReviewsCarousel />
       <FaqAccordion />
       <FinalCtaSection />

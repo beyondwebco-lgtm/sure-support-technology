@@ -5,12 +5,11 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
 import { PlacementSection } from "@/components/sections/PlacementSection";
 import { TeachingMethodSection } from "@/components/sections/TeachingMethodSection";
-import { FounderSection } from "@/components/sections/FounderSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `Learn about ${siteConfig.name}, founded by ${siteConfig.founder.name} in Sanpada, Navi Mumbai — offering industry-oriented IT training and placement services with ${siteConfig.experience.toLowerCase()}.`,
+  description: `Learn about ${siteConfig.name} in Sanpada, Navi Mumbai — offering industry-oriented IT training and placement services with ${siteConfig.experience.toLowerCase()}.`,
   alternates: {
     canonical: "/about",
   },
@@ -32,7 +31,6 @@ export default function AboutPage() {
       />
       <AboutSection showReadMore={false} />
       <WhyChooseUsSection />
-      <FounderSection />
       <PlacementSection />
       <TeachingMethodSection />
       <FinalCtaSection />

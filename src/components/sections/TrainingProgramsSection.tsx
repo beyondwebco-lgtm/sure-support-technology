@@ -36,7 +36,7 @@ function ProgramCard({ program, index }: { program: TrainingProgram; index: numb
 
         <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/[0.07] pt-5">
           <Link
-            href="/curriculum"
+            href={program.curriculumHref}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-white/[0.035] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-white/22 hover:bg-white/[0.07] hover:text-[#22D3EE]"
           >
             View Curriculum

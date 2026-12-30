@@ -8,6 +8,7 @@ export interface TrainingProgram {
   description: string;
   focusAreas: string[];
   idealFor: string;
+  curriculumHref: string;
   relatedModuleNumbers: string[];
 }
 
@@ -30,6 +31,7 @@ export const trainingPrograms: TrainingProgram[] = [
     ],
     idealFor:
       "Learners looking to build practical production support capabilities for Java-based enterprise platforms.",
+    curriculumHref: "/curriculum?module=03#module-03",
     relatedModuleNumbers: ["01", "02", "03", "04", "06", "09", "10", "13"],
   },
   {
@@ -50,6 +52,7 @@ export const trainingPrograms: TrainingProgram[] = [
     ],
     idealFor:
       "Aspiring IT operations and application support professionals preparing for enterprise support roles.",
+    curriculumHref: "/curriculum?module=01#module-01",
     relatedModuleNumbers: ["01", "02", "04", "05", "06", "07", "08", "14", "15"],
   },
   {
@@ -70,6 +73,7 @@ export const trainingPrograms: TrainingProgram[] = [
     ],
     idealFor:
       "Students and working professionals aiming to gain confident command-line fluency for server and application support.",
+    curriculumHref: "/curriculum?module=12#module-12",
     relatedModuleNumbers: ["09", "10", "12"],
   },
   {
@@ -90,6 +94,7 @@ export const trainingPrograms: TrainingProgram[] = [
     ],
     idealFor:
       "Beginners and aspiring support analysts who need strong relational database and Oracle/PL/SQL skills.",
+    curriculumHref: "/curriculum?module=11#module-11",
     relatedModuleNumbers: ["10", "11", "14"],
   },
 ];

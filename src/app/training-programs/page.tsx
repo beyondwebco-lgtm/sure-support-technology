@@ -94,7 +94,7 @@ export default function TrainingProgramsPage() {
                           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                         <Link
-                          href="/curriculum"
+                          href={program.curriculumHref}
                           className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-white/[0.035] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:border-white/22 hover:bg-white/[0.07] hover:text-[#22D3EE]"
                         >
                           View Curriculum
@@ -130,7 +130,7 @@ export default function TrainingProgramsPage() {
                           {program.relatedModuleNumbers.map((num) => (
                             <Link
                               key={num}
-                              href="/curriculum"
+                              href={`/curriculum?module=${num}#module-${num}`}
                               className="rounded-md border border-white/[0.08] bg-white/[0.035] px-2.5 py-1 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-white/22 hover:bg-white/[0.07] hover:text-[#22D3EE]"
                             >
                               Module {num}

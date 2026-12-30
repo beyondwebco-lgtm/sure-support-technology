@@ -22,13 +22,6 @@ export interface SiteConfig {
     mapsQueryUrl: string;
     mapsEmbedUrl: string;
   };
-  founder: {
-    name: string;
-    designation: string;
-    photoUrl: string | null; // Replace with "/images/founder.jpg" once actual photo is provided
-    heading: string;
-    bio: string[];
-  };
   contact: {
     /** Digits only with country code (e.g., "9198XXXXXXXX"). */
     whatsappNumber: string | null;
@@ -73,16 +66,6 @@ export const siteConfig: SiteConfig = {
       "https://www.google.com/maps/search/?api=1&query=ShivTriveni+Galleria+Sector+8+Sanpada+Navi+Mumbai+400705",
     mapsEmbedUrl:
       "https://maps.google.com/maps?q=ShivTriveni%20Galleria,%20Sector%208,%20Sanpada,%20Navi%20Mumbai,%20Maharashtra%20400705&t=&z=16&ie=UTF8&iwloc=&output=embed",
-  },
-  founder: {
-    name: "Sanjana Bachate",
-    designation: "Founder, SureSupport Technology",
-    photoUrl: null,
-    heading: "Empowering the Next Generation of IT Professionals",
-    bio: [
-      "Founded with a clear focus on practical, job-ready education, SureSupport Technology reflects Sanjana Bachate's vision of helping aspiring IT professionals move confidently from foundational learning into enterprise technology environments.",
-      "By emphasizing hands-on application support practices, structured troubleshooting, enterprise tooling awareness, and clear professional communication, the institute aims to equip learners with the real-world skills demanded by modern IT operations teams.",
-    ],
   },
   contact: {
     whatsappNumber: "917678020119",

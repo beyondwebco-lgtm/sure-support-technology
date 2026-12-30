@@ -1,9 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { CurriculumAccordion } from "@/components/sections/CurriculumAccordion";
+import { CurriculumAccordionClient } from "@/components/sections/CurriculumAccordionClient";
 import { TechnologiesGrid } from "@/components/sections/TechnologiesGrid";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
@@ -36,7 +37,9 @@ export default function CurriculumPage() {
       <section className="relative overflow-hidden bg-transparent py-18 sm:py-22 lg:py-24">
         <AmbientBackground variant="curriculum" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <CurriculumAccordion enableFilter={true} defaultOpenNumber="06" />
+          <Suspense fallback={<div className="min-h-[480px]" />}>
+            <CurriculumAccordionClient />
+          </Suspense>
 
           <div className="glass-panel mt-12 flex flex-col items-center justify-between gap-5 rounded-[20px] p-7 sm:flex-row">
             <div>

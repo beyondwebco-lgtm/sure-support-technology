@@ -7,11 +7,6 @@ export function StructuredData() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.siteUrl,
-    founder: {
-      "@type": "Person",
-      name: siteConfig.founder.name,
-      jobTitle: siteConfig.founder.designation,
-    },
     address: {
       "@type": "PostalAddress",
       streetAddress: `${siteConfig.address.line1}, ${siteConfig.address.line2}`,

@@ -64,8 +64,13 @@ export const curriculumModules: CurriculumModule[] = [
     title: "ITIL & Service Management",
     category: "Monitoring & Operations",
     summary:
-      "Structured IT service management frameworks covering incident, problem and change processes.",
-    topics: [],
+      "Structured IT service management frameworks covering incident, problem, change and knowledge processes.",
+    topics: [
+      "Incident Management",
+      "Problem Management",
+      "Change Management",
+      "Knowledge Management",
+    ],
   },
   {
     number: "08",
