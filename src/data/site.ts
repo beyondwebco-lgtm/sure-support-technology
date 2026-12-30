@@ -63,9 +63,9 @@ export const siteConfig: SiteConfig = {
     country: "India",
     full: "C Wing, ShivTriveni Galleria, 504, Near Navbharat Press, Sector 8, Sanpada, Navi Mumbai, Maharashtra – 400705.",
     mapsQueryUrl:
-      "https://www.google.com/maps/search/?api=1&query=ShivTriveni+Galleria+Sector+8+Sanpada+Navi+Mumbai+400705",
+      "https://www.google.com/maps/place/SureSupport+Technology/@19.0602084,73.0056827,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c1ed14fdbec5:0xe1caeee502d56d3a!8m2!3d19.0602085!4d73.0105483!16s%2Fg%2F11xv8947p7!18m1!1e1?entry=tts&g_ep=EgoyMDI2MTIxNi4wIOC7DCoASAFQAw%3D%3D&skid=ade0619b-acfb-4b12-b562-d48543ffb75f",
     mapsEmbedUrl:
-      "https://maps.google.com/maps?q=ShivTriveni%20Galleria,%20Sector%208,%20Sanpada,%20Navi%20Mumbai,%20Maharashtra%20400705&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=SureSupport%20Technology@19.0602085,73.0105483&t=&z=17&ie=UTF8&iwloc=&output=embed",
   },
   contact: {
     whatsappNumber: "917678020119",

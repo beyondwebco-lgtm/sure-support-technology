@@ -3,15 +3,18 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, MessageCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { siteConfig } from "@/data/site";
+import { buildWhatsAppUrl, siteConfig } from "@/data/site";
 import { BrandLogo } from "./BrandLogo";
 
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const whatsappUrl = buildWhatsAppUrl(
+    `Hello ${siteConfig.name}, I would like to enquire about your IT training programs.`
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -53,7 +56,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3.5 xl:text-sm ${
+                className={`relative whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-medium transition-colors xl:px-3.5 xl:text-sm ${
                   isActive
                     ? "text-[#F8FAFC]"
                     : "text-[#A1A1AA] hover:text-[#F8FAFC]"
@@ -63,7 +66,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-indicator"
-                    className="absolute inset-x-2.5 bottom-0.5 h-px bg-gradient-to-r from-[#0062F1] to-[#00E2F5] xl:inset-x-3.5"
+                    className="absolute inset-x-2 bottom-0.5 h-px bg-gradient-to-r from-[#0062F1] to-[#00E2F5] xl:inset-x-3.5"
                     transition={{ type: "spring", stiffness: 420, damping: 36 }}
                   />
                 )}
@@ -72,11 +75,23 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Desktop CTA + mobile toggle */}
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+        {/* Desktop CTAs + mobile toggle */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="hidden sm:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#25D366]/40 bg-[#25D366]/12 px-3 py-2 text-[13px] font-semibold text-[#25D366] transition-all hover:border-[#25D366]/70 hover:bg-[#25D366]/20 xl:px-3.5 xl:py-2.5 xl:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden xl:inline">WhatsApp</span>
+            </a>
+          )}
           <Link
             href="/contact#enquiry-form"
-            className="hidden sm:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0062F1] px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#0052CC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
+            className="hidden sm:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0062F1] px-3.5 py-2 text-[13px] font-semibold text-white transition-all hover:bg-[#0052CC] xl:px-4 xl:py-2.5 xl:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E2F5]"
           >
             Enquire Now
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -136,7 +151,19 @@ export function Navbar() {
                   </Link>
                 );
               })}
-              <div className="pt-3">
+              <div className="space-y-2.5 pt-3">
+                {whatsappUrl && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#25D366]/40 bg-[#25D366]/12 px-4 py-3 text-sm font-semibold text-[#25D366] transition-colors hover:border-[#25D366]/70 hover:bg-[#25D366]/20"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                )}
                 <Link
                   href="/contact#enquiry-form"
                   onClick={() => setMobileOpen(false)}
